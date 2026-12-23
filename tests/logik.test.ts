@@ -1,3 +1,4 @@
+import { inSentence } from "@/domain/begruendung";
 import { describe, expect, it } from "vitest";
 import { katalog } from "@/content/katalog";
 import { explain } from "@/domain/begruendung";
@@ -235,4 +236,11 @@ describe("Zutaten aus Text", () => {
     }
   });
   it("sucht unabhängig von Akzenten", () => expect(findIngredients("kasar", katalog)[0]?.id).toBe("kasar"));
+});
+
+describe("Begründungstexte", () => {
+  it("schreibt Zutaten mitten im Satz richtig", () => {
+    expect(["Grüne Bohnen", "Getrockneter Thymian", "Pul Biber (Chiliflocken)", "Paprikapulver edelsüß", "Zimt, gemahlen"].map(inSentence))
+      .toEqual(["grüne Bohnen", "getrockneter Thymian", "Pul Biber", "Paprikapulver edelsüß", "Zimt"]);
+  });
 });

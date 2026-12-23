@@ -16,9 +16,15 @@ export function joinNames(names: string[]): string {
   return `${names.slice(0, -1).join(", ")} und ${names.at(-1)}`;
 }
 
+/** Zutat mitten im Satz: „grüne Bohnen“ statt „Grüne Bohnen“, ohne Zusätze wie „, gemahlen“. */
+export const inSentence = (name: string): string =>
+  name
+    .replace(/, (gemahlen|vorgekocht|ungesalzen)$| \(.+\)$/, "")
+    .replace(/^(Eingelegte|Feiner|Frische|Getrockneter?|Glatte|Grober|Grüne|Junger|Rote|Schwarzer)(?=[ ,])/, (word) => word.toLowerCase());
+
 /** Ein bis zwei Sätze, abgeleitet aus denselben Werten, die auch die Punkte ergeben. */
 export function explain(s: Suggestion, profile: Profile, katalog: Katalog): string {
-  const names = (ids: string[]) => joinNames(ids.map((id) => katalog.ingredient(id).plural));
+  const names = (ids: string[]) => joinNames(ids.map((id) => inSentence(katalog.ingredient(id).plural)));
   const sentences: string[] = [];
   const { missing, ratio } = s.coverage;
   const title = s.recipe.originalName;
