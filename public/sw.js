@@ -1,7 +1,8 @@
-/* Service Worker: macht SOFRA offline nutzbar. Bei Änderungen an dieser Datei VERSION erhöhen. */
-const VERSION = "v1";
+/* Service Worker: macht SOFRA offline nutzbar. Die Version kommt aus der Adresse und wechselt mit jeder Veröffentlichung. */
+const VERSION = new URL(self.location.href).searchParams.get("v") ?? "lokal";
 const PAGES = `sofra-seiten-${VERSION}`;
-const ASSETS = `sofra-dateien-${VERSION}`;
+// Ohne Version: Noch offene Tabs brauchen die Skripte der vorigen Veröffentlichung.
+const ASSETS = "sofra-dateien";
 
 self.addEventListener("install", (event) => {
   self.skipWaiting();

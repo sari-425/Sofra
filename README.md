@@ -13,7 +13,7 @@ Alle Eingaben bleiben im Browser. Es gibt kein Konto, kein Tracking, keine KI-An
 
 ## Starten
 
-Benötigt Node.js 22 oder neuer.
+Benötigt Node.js 22.
 
 ```bash
 npm install
@@ -47,6 +47,8 @@ npm run dev
 Ein neues Rezept kommt in eine Datei unter `src/content/rezepte`. Danach `npm run seed` ausführen, damit der Datenbankstand folgt.
 
 Die Gründe für den Aufbau stehen in [docs/entscheidungen.md](docs/entscheidungen.md).
+
+Wie SOFRA ins Internet kommt, steht in [docs/veroeffentlichen.md](docs/veroeffentlichen.md).
 
 ## Quellen
 
