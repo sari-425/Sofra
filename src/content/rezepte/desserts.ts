@@ -1,0 +1,115 @@
+import { rezept } from "./format";
+
+export const DESSERTS = [
+  rezept({
+    slug: "sutlac", name: "Gebackener Milchreis", originalName: "Fırın Sütlaç",
+    description: "Cremiger Milchreis mit dunkel gebackener Oberfläche.",
+    category: "desserts", servings: 6, prepMinutes: 10, cookMinutes: 50, restMinutes: 120, difficulty: 2, equipment: [["herd"], ["backofen"]],
+    ingredients: [
+      ["reis", 100, "g"], ["wasser", 400, "ml"], ["milch", 1, "l"], ["zucker", 130, "g"], ["speisestaerke", 3, "EL"], ["ei", 1, "Stück", "nur das Eigelb"], ["vanillezucker", 1, "Packung"],
+    ],
+    steps: [
+      ["Den Reis abspülen und im Wasser weich kochen.", 20],
+      "Milch bis auf 100 ml und den Zucker zugeben und unter Rühren aufkochen.",
+      "Die restliche Milch mit Stärke und Eigelb glatt rühren und unter Rühren zugießen.",
+      ["Köcheln lassen, bis die Masse leicht andickt. Vanillezucker einrühren.", 10],
+      ["In ofenfeste Schälchen füllen und unter dem Backofengrill bräunen. Dabei beobachten.", 10],
+      ["Abkühlen lassen und kalt stellen.", 120],
+    ],
+    tastes: ["traditionell", "hausmannskost"], family: true, classic: true,
+  }),
+  rezept({
+    slug: "revani", name: "Grießkuchen in Sirup", originalName: "Revani",
+    description: "Lockerer Grießkuchen, getränkt mit Zitronensirup.",
+    category: "desserts", servings: 12, prepMinutes: 20, cookMinutes: 45, restMinutes: 120, difficulty: 2, equipment: [["backofen"], ["herd"]],
+    ingredients: [
+      "Sirup", ["zucker", 350, "g"], ["wasser", 450, "ml"], ["zitrone", 1, "TL", "Saft"],
+      "Teig", ["ei", 3, "Stück"], ["zucker", 120, "g"], ["joghurt", 200, "g"], ["sonnenblumenoel", 100, "ml"], ["griess", 180, "g"], ["mehl", 120, "g"], ["backpulver", 1, "Packung"], ["vanillezucker", 1, "Packung"],
+    ],
+    steps: [
+      ["Zucker und Wasser aufkochen und köcheln lassen. Zitronensaft zugeben und vollständig abkühlen lassen.", 10],
+      "Den Backofen auf 180 °C vorheizen und eine Form (etwa 20 × 30 cm) fetten.",
+      ["Eier und Zucker sehr schaumig schlagen.", 5],
+      "Joghurt und Öl unterrühren. Grieß, Mehl, Backpulver und Vanillezucker mischen und kurz unterheben.",
+      ["In die Form füllen und goldbraun backen. Stäbchenprobe machen.", 32],
+      "Den heißen Kuchen in Stücke schneiden und mit dem kalten Sirup übergießen.",
+      ["Durchziehen lassen.", 120],
+    ],
+    tastes: ["traditionell"], family: true, classic: true, goodAsLeftover: true,
+  }),
+  rezept({
+    slug: "sekerpare", name: "Mürbe Grießplätzchen in Sirup", originalName: "Şekerpare",
+    description: "Weiche Plätzchen mit Haselnuss, in Zitronensirup getränkt.",
+    category: "desserts", servings: 12, prepMinutes: 25, cookMinutes: 40, restMinutes: 120, difficulty: 2, equipment: [["backofen"], ["herd"]],
+    ingredients: [
+      "Sirup", ["zucker", 400, "g"], ["wasser", 450, "ml"], ["zitrone", 1, "TL", "Saft"],
+      "Teig", ["butter", 150, "g", "weich"], ["puderzucker", 80, "g"], ["ei", 2, "Stück", "1 Ei und 1 Eigelb, 1 Eiweiß zum Bestreichen"], ["griess", 70, "g"], ["mehl", 330, "g"], ["backpulver", 1, "TL"], ["haselnuesse", 24, "Stück"],
+    ],
+    steps: [
+      ["Zucker und Wasser aufkochen und köcheln lassen, Zitronensaft zugeben und vollständig abkühlen lassen.", 12],
+      "Butter, Puderzucker, Ei und Eigelb cremig rühren.",
+      "Grieß, Mehl und Backpulver zugeben und zu einem weichen Teig kneten. In 24 Kugeln teilen und leicht flach drücken.",
+      "Auf ein Blech setzen, mit Eiweiß bestreichen und je eine Haselnuss in die Mitte drücken.",
+      ["Bei 175 °C goldbraun backen.", 26],
+      "Den kalten Sirup über die heißen Plätzchen gießen.",
+      ["Durchziehen lassen und dabei einmal wenden.", 120],
+    ],
+    tastes: ["traditionell"], family: true, goodAsLeftover: true,
+  }),
+  rezept({
+    slug: "baklava", name: "Blätterteig-Gebäck mit Walnüssen", originalName: "Cevizli Baklava",
+    description: "Knusprige Schichten aus dünnem Teig mit Walnüssen und Zuckersirup.",
+    category: "desserts", servings: 20, prepMinutes: 45, cookMinutes: 60, restMinutes: 240, difficulty: 3, equipment: [["backofen"], ["herd"]],
+    ingredients: [
+      ["filoteig", 450, "g"], ["walnuesse", 300, "g", "fein gehackt"], ["butter", 220, "g", "geschmolzen und geklärt"], ["pistazien", 2, "EL", "gehackt", { optional: true }],
+      "Sirup", ["zucker", 450, "g"], ["wasser", 350, "ml"], ["zitrone", 1, "EL", "Saft"],
+    ],
+    steps: [
+      ["Zucker und Wasser aufkochen und köcheln lassen. Zitronensaft zugeben und vollständig abkühlen lassen.", 12],
+      "Den Backofen auf 170 °C vorheizen. Den Teig auf die Größe der Form zuschneiden und mit einem feuchten Tuch bedecken.",
+      "Die Hälfte der Teigblätter einzeln einlegen und jedes zweite Blatt mit Butter bestreichen.",
+      "Die Walnüsse gleichmäßig verteilen und die restlichen Blätter ebenso schichten.",
+      "Mit einem scharfen Messer bis zum Boden in Rauten schneiden und die übrige Butter darübergießen.",
+      ["Goldbraun backen.", 45],
+      ["Den kalten Sirup über das heiße Baklava gießen und offen durchziehen lassen.", 240],
+      "Nach Belieben mit Pistazien bestreuen.",
+    ],
+    tastes: ["traditionell"], classic: true, goodAsLeftover: true,
+  }),
+  rezept({
+    slug: "kunefe", name: "Käsegebäck mit Teigfäden", originalName: "Künefe",
+    description: "Heiße, knusprige Teigfäden mit schmelzendem Käse und Sirup.",
+    category: "desserts", servings: 4, prepMinutes: 20, cookMinutes: 25, difficulty: 2,
+    ingredients: [
+      "Sirup", ["zucker", 200, "g"], ["wasser", 200, "ml"], ["zitrone", 1, "TL", "Saft"],
+      "Künefe", ["kadayif", 250, "g"], ["butter", 120, "g", "geschmolzen"], ["kuenefe-kaese", 250, "g", "in dünnen Scheiben"], ["pistazien", 3, "EL", "gehackt"],
+    ],
+    steps: [
+      ["Zucker und Wasser köcheln lassen, Zitronensaft zugeben und abkühlen lassen.", 10],
+      "Die Teigfäden klein zupfen und gründlich mit der flüssigen Butter mischen.",
+      "Die Hälfte fest in eine Pfanne drücken, den Käse darauflegen und einen Rand frei lassen. Den Rest darübergeben und andrücken.",
+      ["Bei kleiner bis mittlerer Hitze braten, bis die Unterseite goldbraun ist.", 8],
+      ["Mithilfe eines Tellers wenden und die zweite Seite bräunen.", 7],
+      "Mit dem Sirup übergießen, mit Pistazien bestreuen und sofort heiß servieren.",
+    ],
+    tastes: ["traditionell", "regional"], classic: true,
+  }),
+  rezept({
+    slug: "kazandibi", name: "Karamellisierter Milchpudding", originalName: "Kazandibi",
+    description: "Milchpudding mit karamellisiertem Boden, gerollt serviert.",
+    category: "desserts", servings: 6, prepMinutes: 10, cookMinutes: 30, restMinutes: 240, difficulty: 3,
+    ingredients: [
+      ["milch", 1, "l"], ["zucker", 130, "g"], ["reismehl", 50, "g"], ["speisestaerke", 40, "g"], ["butter", 1, "EL"], ["vanillezucker", 1, "Packung"], ["puderzucker", 4, "EL"], ["zimt", 0.5, "TL", "zum Bestäuben", { optional: true }],
+    ],
+    steps: [
+      "Milch, Zucker, Reismehl und Stärke in einem Topf kalt glatt rühren.",
+      ["Unter ständigem Rühren aufkochen und dick einkochen. Butter und Vanillezucker einrühren.", 12],
+      "Eine flache, herdgeeignete Metallform fetten und gleichmäßig mit Puderzucker bestäuben.",
+      ["Eine Schicht Pudding einfüllen und die Form bei mittlerer Hitze drehen, bis der Boden karamellisiert. Vorsicht, sehr heiß.", 8],
+      "Den restlichen Pudding daraufgeben und glatt streichen. Etwas abkühlen lassen.",
+      ["Kalt stellen, bis der Pudding fest ist.", 240],
+      "In Streifen schneiden, mit einem Spatel vom Boden lösen und aufrollen. Nach Belieben mit Zimt bestäuben.",
+    ],
+    tastes: ["traditionell"], classic: true,
+  }),
+];

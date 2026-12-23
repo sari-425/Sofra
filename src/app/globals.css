@@ -1,0 +1,53 @@
+@import "tailwindcss";
+@import "@fontsource-variable/bricolage-grotesque";
+@import "@fontsource-variable/figtree";
+
+/* Farben nach İznik-Keramik: Porzellan, Kobalt, Korallenrot, Türkis. */
+@theme {
+  --color-porzellan: #f3f6f7;
+  --color-tinte: #13213f;
+  --color-schiefer: #51607a;
+  --color-kobalt: #1e3f8a;
+  --color-kobalt-hell: #e3eaf6;
+  --color-koralle: #c93a26;
+  --color-koralle-dunkel: #a82d1c;
+  --color-koralle-hell: #fce9e4;
+  --color-tuerkis: #0f6f70;
+  --color-tuerkis-hell: #ddf0ee;
+  --color-linie: #d5dde4;
+  --color-senf-hell: #fdf0cd;
+  --color-senf: #7a5200;
+  --font-sans: "Figtree Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque Variable", "Figtree Variable", ui-sans-serif, sans-serif;
+  --animate-teller: teller 480ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  @keyframes teller {
+    from { transform: rotate(-28deg) scale(0.9); opacity: 0.2; }
+    to { transform: none; opacity: 1; }
+  }
+}
+
+@layer base {
+  html { color-scheme: light; -webkit-text-size-adjust: 100%; }
+  body { @apply bg-porzellan font-sans text-tinte antialiased; }
+  h1, h2, h3 { @apply font-display text-balance; }
+  button, select, summary, label:has(input) { @apply cursor-pointer; }
+  :disabled { @apply cursor-not-allowed; }
+  :focus-visible { outline: 3px solid var(--color-kobalt); outline-offset: 2px; }
+  ::selection { background: var(--color-koralle-hell); }
+}
+
+@utility btn { @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-5 py-2.5 text-center font-semibold transition-colors disabled:opacity-50; }
+@utility btn-primary { @apply btn bg-koralle text-white hover:bg-koralle-dunkel; }
+@utility btn-secondary { @apply btn border border-linie bg-white hover:border-kobalt hover:text-kobalt; }
+@utility btn-quiet { @apply btn px-3 text-kobalt hover:bg-kobalt-hell; }
+@utility icon-btn { @apply inline-flex size-12 shrink-0 items-center justify-center rounded-full transition-colors hover:bg-kobalt-hell; }
+@utility chip { @apply inline-flex min-h-11 items-center gap-2 rounded-full border border-linie bg-white px-4 py-2 text-sm font-medium transition-colors hover:border-kobalt; }
+@utility chip-on { @apply border-kobalt bg-kobalt text-white; }
+@utility card { @apply rounded-3xl bg-white; }
+/* 16 px verhindern, dass iOS beim Antippen hineinzoomt. */
+@utility field { @apply min-h-12 w-full rounded-2xl border border-[#8593a6] bg-white px-4 py-2.5 text-base placeholder:text-schiefer; }
+@utility scroll-row { @apply flex snap-x gap-3 overflow-x-auto; scrollbar-width: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
