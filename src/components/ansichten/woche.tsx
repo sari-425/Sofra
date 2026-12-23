@@ -112,7 +112,7 @@ export function Woche() {
 
       <DndContext id="wochenplan" sensors={sensors} onDragStart={(e) => setDragging(String(e.active.id))} onDragEnd={onDragEnd} onDragCancel={() => setDragging(null)}
         accessibility={{ screenReaderInstructions: { draggable: "Leertaste zum Aufnehmen, Pfeiltasten zum Bewegen, Leertaste zum Ablegen, Escape zum Abbrechen. Alternativ das Gericht öffnen und Verschieben wählen." } }}>
-        <ol className="mt-6 grid gap-3 lg:grid-cols-7">
+        <ol className="mt-6 grid grid-cols-1 gap-3 lg:grid-cols-7">
           {days.map((d) => (
             <li key={d} className={`card p-3 ${d === day ? "ring-2 ring-koralle" : ""} ${d < day ? "opacity-70" : ""}`}>
               <h3 className="px-1 font-bold">{formatDay(d, { weekday: "long" })} <span className="font-sans text-sm font-medium text-schiefer">{d === day ? "heute" : formatDay(d, { day: "numeric", month: "numeric" })}</span></h3>

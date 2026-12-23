@@ -27,7 +27,7 @@ export function Profil() {
       {!ready ? <Loading /> : (
         <>
           <p className="-mt-3 mb-6 text-schiefer">Änderungen werden sofort gespeichert.</p>
-          <div className="grid items-start gap-4 lg:grid-cols-2">
+          <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-2">
             {SECTIONS.map(({ title, Felder }) => (
               <section key={title} className="card p-5 md:p-6"><h2 className="mb-4 text-2xl font-bold">{title}</h2><Felder profile={profile} onChange={(patch) => void saveProfile({ ...patch, onboardingDone: true })} /></section>
             ))}

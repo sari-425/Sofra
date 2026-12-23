@@ -122,6 +122,7 @@ export const TEIGGERICHTE = [
   }),
   rezept({
     slug: "etli-ekmek", name: "Langer Hackfleisch-Fladen", originalName: "Etli Ekmek",
+    region: { name: "Konya", sourceUrl: "https://en.wikipedia.org/wiki/Etli_ekmek" },
     description: "Sehr langer, dünner Fladen mit Hackfleisch, Tomate und Paprika.",
     category: "teiggerichte", servings: 4, prepMinutes: 35, cookMinutes: 20, restMinutes: 60, difficulty: 2, equipment: [["backofen"]],
     ingredients: [

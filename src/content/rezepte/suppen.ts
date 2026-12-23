@@ -28,6 +28,7 @@ export const SUPPEN = [
   }),
   rezept({
     slug: "ezogelin-corbasi", name: "Linsensuppe mit Bulgur und Reis", originalName: "Ezogelin Çorbası",
+    region: { name: "Gaziantep", sourceUrl: "https://en.wikipedia.org/wiki/Ezogelin_soup" },
     description: "Kräftige rote Linsensuppe mit Bulgur, Reis, Tomate und getrockneter Minze.",
     category: "suppen", servings: 4, prepMinutes: 10, cookMinutes: 40, difficulty: 1,
     ingredients: [
@@ -104,6 +105,7 @@ export const SUPPEN = [
   }),
   rezept({
     slug: "karalahana-corbasi", name: "Schwarzkohlsuppe mit Bohnen", originalName: "Karalahana Çorbası",
+    region: { name: "Schwarzmeerregion", sourceUrl: "https://tr.wikipedia.org/wiki/Karalahana_%C3%A7orbas%C4%B1" },
     description: "Sättigende Suppe mit Schwarzkohl, Bohnen und Maismehl.",
     category: "suppen", servings: 4, prepMinutes: 20, cookMinutes: 90, restMinutes: 720, difficulty: 2,
     ingredients: [

@@ -26,6 +26,7 @@ export const HAUPTGERICHTE = [
   }),
   rezept({
     slug: "izmir-kofte", name: "Hackröllchen mit Kartoffeln", originalName: "İzmir Köfte",
+    region: { name: "İzmir", sourceUrl: "https://tr.wikipedia.org/wiki/%C4%B0zmir_k%C3%B6fte" },
     description: "Längliche Hackröllchen und Kartoffelspalten, im Ofen in Tomatensoße geschmort.",
     category: "hauptgerichte", servings: 4, prepMinutes: 25, cookMinutes: 50, difficulty: 2,
     equipment: [["backofen"], ["herd"]],
@@ -130,6 +131,7 @@ export const HAUPTGERICHTE = [
   }),
   rezept({
     slug: "ali-nazik", name: "Auberginen-Joghurt mit Hackfleisch", originalName: "Ali Nazik",
+    region: { name: "Gaziantep", sourceUrl: "https://en.wikipedia.org/wiki/Alinazik_kebab" },
     description: "Rauchiges Auberginenpüree mit Knoblauchjoghurt, darüber gebratenes Lammhack und Chilibutter.",
     category: "hauptgerichte", servings: 4, prepMinutes: 20, cookMinutes: 45, difficulty: 2,
     equipment: [["herd"], ["backofen", "kontaktgrill"]],
@@ -209,6 +211,7 @@ export const HAUPTGERICHTE = [
   }),
   rezept({
     slug: "adana-kebabi", name: "Scharfer Hackspieß", originalName: "Adana Kebabı",
+    region: { name: "Adana", sourceUrl: "https://de.wikipedia.org/wiki/Adana_Kebap" },
     description: "Würziges Lammhack mit roter Paprika und Pul Biber am Spieß. Hausversion für die heimische Küche.",
     category: "hauptgerichte", servings: 4, prepMinutes: 25, cookMinutes: 12, restMinutes: 60, difficulty: 2,
     equipment: [["kontaktgrill", "backofen"]],

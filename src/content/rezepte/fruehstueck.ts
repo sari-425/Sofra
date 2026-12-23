@@ -38,6 +38,7 @@ export const FRUEHSTUECK = [
   }),
   rezept({
     slug: "kuymak", name: "Käse-Maisbrei", originalName: "Kuymak",
+    region: { name: "Schwarzmeerregion", sourceUrl: "https://tr.wikipedia.org/wiki/Kuymak" },
     description: "Schmelzender Käse mit geröstetem Maismehl und Butter, mit Brot aus der Pfanne gegessen.",
     category: "fruehstueck", servings: 4, prepMinutes: 5, cookMinutes: 15, difficulty: 2,
     ingredients: [["butter", 80, "g"], ["maismehl", 5, "EL"], ["wasser", 400, "ml", "heiß"], ["schmelzkaese-trabzon", 250, "g", "in Stücken"], ["salz", 0.25, "TL"]],

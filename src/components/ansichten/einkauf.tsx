@@ -97,7 +97,7 @@ export function Einkauf() {
       {lines.length === 0 && sources.length === 0 ? (
         <div className="mt-6"><Empty title="Deine Liste ist leer.">Füge Rezepte oder deinen Wochenplan hinzu. SOFRA fasst gleiche Zutaten zusammen und zieht deinen Vorrat ab.<br /><Link href="/woche" className="btn-secondary mt-4">Zum Wochenplan</Link></Empty></div>
       ) : (
-        <div className="mt-6 grid items-start gap-6 lg:grid-cols-[1fr_20rem]">
+        <div className="mt-6 grid grid-cols-1 items-start gap-6 lg:grid-cols-[1fr_20rem]">
           <div className="space-y-4">
             {lines.length === 0 && <Empty title="Alles da.">Für die gewählten Gerichte ist alles im Vorrat.</Empty>}
             {SHOPPING_CATEGORIES.map((c) => {
@@ -110,7 +110,7 @@ export function Einkauf() {
                       <li key={l.key} className="flex items-center gap-1">
                         <label className="flex min-h-13 min-w-0 grow items-center gap-3 py-2">
                           <input type="checkbox" className="size-6 shrink-0 accent-tuerkis" checked={l.checked} onChange={(e) => void commit([change(l, { checked: e.target.checked })])} />
-                          <span className={`min-w-0 grow break-words ${l.checked ? "text-schiefer line-through" : ""}`}><span className="font-semibold">{l.name}</span>{l.amount !== null && <> – <span className="tabular-nums">{amountText(l)}</span></>}</span>
+                          <span className={`min-w-0 grow break-words ${l.checked ? "text-schiefer line-through" : ""}`}><span className="font-semibold">{l.name}</span>{l.amount !== null && <> – <span className="whitespace-nowrap tabular-nums">{amountText(l)}</span></>}</span>
                         </label>
                         <button type="button" className="icon-btn" onClick={() => setEditing(l)} aria-label={`Menge von ${l.name} ändern`}><Pencil size={17} aria-hidden /></button>
                         <button type="button" className="icon-btn" onClick={() => void remove(l)} aria-label={`${l.name} entfernen`}><Trash2 size={17} aria-hidden /></button>

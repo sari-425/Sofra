@@ -33,12 +33,12 @@ export function RezeptAnsicht({ slug }: { slug: string }) {
 
   return (
     <article>
-      <div className="grid gap-8 lg:grid-cols-[1.1fr_1fr] lg:items-center">
+      <div className="grid grid-cols-1 gap-8 lg:grid-cols-[1.1fr_1fr] lg:items-center">
         <div>
           <div className="relative -mx-5 aspect-4/3 overflow-hidden bg-linie sm:mx-0 sm:rounded-3xl">
-            <Bild recipe={recipe} sizes="(max-width: 1024px) 100vw, 600px" priority />
+            <Bild recipe={recipe} alt={recipe.originalName} sizes="(max-width: 1024px) 100vw, 600px" priority />
           </div>
-          {photo && <p className="mt-2 text-xs text-schiefer">Foto: {photo.artist}, {photo.license}. <Link href="/quellen" className="underline">Bildnachweise</Link></p>}
+          <p className="mt-2 text-xs text-schiefer">{photo ? <>Foto: {photo.artist}, {photo.license}. <Link href="/quellen" className="underline">Bildnachweise</Link></> : "Für dieses Gericht gibt es noch kein Foto."}</p>
         </div>
         <div>
           <h1 lang="tr" className="text-5xl leading-none font-extrabold tracking-tight">{recipe.originalName}</h1>
@@ -67,7 +67,7 @@ export function RezeptAnsicht({ slug }: { slug: string }) {
 
       {problems.length > 0 && <Warnung problems={problems} />}
 
-      <div className="mt-10 grid items-start gap-8 lg:grid-cols-[22rem_1fr]">
+      <div className="mt-10 grid grid-cols-1 items-start gap-8 lg:grid-cols-[22rem_1fr]">
         <section className="card p-5 md:p-6 lg:sticky lg:top-6" aria-labelledby="zutaten">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <h2 id="zutaten" className="text-2xl font-bold">Zutaten</h2>

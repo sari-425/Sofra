@@ -11,11 +11,11 @@ export interface Bildnachweis {
 
 export const BILDER: Record<string, Bildnachweis | undefined> = bilder;
 
-/** Foto des Gerichts oder, wenn keines vorliegt, ein klar erkennbares Muster. */
-export function Bild({ recipe, sizes, priority = false, className = "" }: { recipe: Recipe; sizes: string; priority?: boolean; className?: string }) {
+/** Foto des Gerichts oder, wenn keines vorliegt, ein Muster. */
+export function Bild({ recipe, sizes, alt = "", priority = false, className = "" }: { recipe: Recipe; sizes: string; /** Leer, wenn der Name direkt danebensteht. */ alt?: string; priority?: boolean; className?: string }) {
   if (BILDER[recipe.slug]) {
     return (
-      <Image src={`/rezepte/${recipe.slug}`} alt={recipe.originalName} fill sizes={sizes} {...(priority ? { loading: "eager" as const, fetchPriority: "high" as const } : {})} className={`object-cover ${className}`} />
+      <Image src={`/rezepte/${recipe.slug}`} alt={alt} fill sizes={sizes} {...(priority ? { loading: "eager" as const, fetchPriority: "high" as const } : {})} className={`object-cover ${className}`} />
     );
   }
   return <Muster seed={recipe.slug} className={className} />;
@@ -28,7 +28,7 @@ function Muster({ seed, className }: { seed: string; className: string }) {
   const [bg, a, b] = FARBEN[[...seed].reduce((s, c) => s + c.charCodeAt(0), 0) % FARBEN.length]!;
   const id = `muster-${seed}`;
   return (
-    <svg className={`absolute inset-0 size-full ${className}`} role="img" aria-label="Noch kein Foto vorhanden" preserveAspectRatio="xMidYMid slice" viewBox="0 0 240 240">
+    <svg className={`absolute inset-0 size-full ${className}`} aria-hidden preserveAspectRatio="xMidYMid slice" viewBox="0 0 240 240">
       <defs>
         <pattern id={id} width="80" height="80" patternUnits="userSpaceOnUse">
           <rect width="80" height="80" fill={bg} />
