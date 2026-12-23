@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { katalog } from "@/content/katalog";
+import { useKatalog } from "@/data/katalog";
 import { today, useActions } from "@/data/aktionen";
 import { useApp } from "@/data/provider";
 import { proposeDeductions } from "@/domain/kochen";
@@ -19,12 +19,13 @@ export function GekochtDialog({ recipe, servings, open, onClose, onDone }: { rec
 }
 
 function Inhalt({ recipe, initial, onSaved }: { recipe: Recipe; initial: number; onSaved: () => void }) {
+  const katalog = useKatalog();
   const { data } = useApp();
   const { confirmCooked } = useActions();
   const [servings, setServings] = useState(initial);
   const [skipped, setSkipped] = useState<Set<string>>(new Set());
   const [saving, setSaving] = useState(false);
-  const deductions = useMemo(() => proposeDeductions(recipe, servings, data.pantry, katalog, today()), [recipe, servings, data.pantry]);
+  const deductions = useMemo(() => proposeDeductions(recipe, servings, data.pantry, katalog, today()), [recipe, servings, data.pantry, katalog]);
   const chosen = deductions.filter((d) => !skipped.has(d.item.id));
 
   const toggle = (id: string) => setSkipped((s) => { const next = new Set(s); if (!next.delete(id)) next.add(id); return next; });

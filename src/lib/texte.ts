@@ -1,4 +1,4 @@
-import type { Allergen, Appliance, Diet, Goal, Like, MealSlot, Recipe, RecipeCategory, ShoppingCategory, Taste } from "@/domain/types";
+import type { Allergen, Appliance, Cuisine, Diet, Goal, Like, MealSlot, Recipe, RecipeCategory, ShoppingCategory, Taste } from "@/domain/types";
 
 export const ALLERGEN_TEXT: Record<Allergen, string> = {
   gluten: "Gluten", krebstiere: "Krebstiere", eier: "Eier", fisch: "Fisch", erdnuesse: "Erdnüsse", soja: "Soja", milch: "Milch",
@@ -16,6 +16,9 @@ export const TASTE_TEXT: Record<Taste, string> = {
 };
 export const CATEGORY_TEXT: Record<RecipeCategory, string> = {
   suppen: "Suppen", hauptgerichte: "Hauptgerichte", "reis-beilagen": "Reis & Beilagen", teiggerichte: "Teiggerichte", vegetarisch: "Vegetarisch", fruehstueck: "Frühstück", desserts: "Desserts",
+};
+export const CUISINE_TEXT: Record<Cuisine, string> = {
+  tuerkisch: "Türkisch", deutsch: "Deutsch", italienisch: "Italienisch", arabisch: "Arabisch", griechisch: "Griechisch", balkan: "Balkan", asiatisch: "Asiatisch", international: "International",
 };
 export const SHOPPING_TEXT: Record<ShoppingCategory, string> = {
   "obst-gemuese": "Obst & Gemüse", "fleisch-fisch": "Fleisch & Fisch", milchprodukte: "Milchprodukte & Eier", trocken: "Trockenprodukte", gewuerze: "Gewürze", sonstiges: "Sonstiges",

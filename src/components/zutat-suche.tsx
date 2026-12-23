@@ -1,16 +1,17 @@
 "use client";
 
 import { useId, useState } from "react";
-import { katalog } from "@/content/katalog";
+import { useKatalog } from "@/data/katalog";
 import { findIngredients } from "@/domain/texterkennung";
 import type { Ingredient } from "@/domain/types";
 
 /** Textfeld mit Trefferliste aus dem Zutatenkatalog. */
-export function ZutatSuche({ label, value, onChange, onPick }: { label: string; value: string; onChange: (text: string) => void; onPick: (ingredient: Ingredient) => void }) {
+export function ZutatSuche({ label, value, onChange, onPick, withFree = false }: { label: string; value: string; onChange: (text: string) => void; onPick: (ingredient: Ingredient) => void; /** auch Leitungswasser anbieten */ withFree?: boolean }) {
+  const katalog = useKatalog();
   const id = useId();
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(-1);
-  const hits = open ? findIngredients(value, katalog, 6) : [];
+  const hits = open ? findIngredients(value, katalog, 6, withFree) : [];
   const pick = (ingredient: Ingredient) => {
     setOpen(false);
     setActive(-1);
@@ -35,8 +36,8 @@ export function ZutatSuche({ label, value, onChange, onPick }: { label: string; 
       <ul id={`${id}-liste`} role="listbox" aria-label="Treffer" hidden={hits.length === 0} className="mt-1 overflow-hidden rounded-2xl border border-linie bg-white">
         {hits.map((i, n) => (
           <li key={i.id} id={`${id}-${n}`} role="option" aria-selected={n === active} className="flex min-h-11 cursor-pointer items-center px-4 py-2 hover:bg-kobalt-hell aria-selected:bg-kobalt-hell"
-            // Vor dem blur des Eingabefelds auslösen
-            onPointerDown={(e) => e.preventDefault()} onClick={() => pick(i)}>{i.name}</li>
+            // Der Fokus bleibt im Eingabefeld, sonst verschwände die Liste vor dem Klick.
+            onMouseDown={(e) => e.preventDefault()} onClick={() => pick(i)}>{i.name}</li>
         ))}
       </ul>
     </div>

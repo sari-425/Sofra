@@ -43,6 +43,8 @@ self.addEventListener("fetch", (event) => {
   const { request } = event;
   const url = new URL(request.url);
   if (request.method !== "GET" || url.origin !== self.location.origin) return;
+  // Die Verwaltung gehört nie in den Offline-Speicher.
+  if (url.pathname === "/admin" || url.pathname.startsWith("/admin/")) return;
 
   if (request.mode === "navigate") {
     // Erst Netz, damit neue Versionen ankommen; sonst die gespeicherte Seite ohne Suchparameter.
@@ -60,8 +62,9 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
+  // /fotos: hochgeladene Bilder, jedes mit eigenem Namen.
   // Dateinamen unter /_next/static enthalten einen Fingerabdruck und ändern sich nie.
-  if (url.pathname.startsWith("/_next/static/") || url.pathname.startsWith("/rezepte/")) {
+  if (url.pathname.startsWith("/_next/static/") || url.pathname.startsWith("/rezepte/") || url.pathname.startsWith("/fotos/")) {
     event.respondWith(
       caches.match(request).then(
         (hit) =>

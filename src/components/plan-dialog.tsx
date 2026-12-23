@@ -1,13 +1,13 @@
 "use client";
 
 import { useState } from "react";
+import { useKatalog } from "@/data/katalog";
 import { newId, today } from "@/data/aktionen";
 import { useApp } from "@/data/provider";
 import { del, put } from "@/data/store";
 import { addDays, formatDay } from "@/domain/datum";
 import { MEAL_SLOTS, type MealSlot, type PlanEntry, type Recipe } from "@/domain/types";
 import { removeWithLeftovers } from "@/domain/wochenplan";
-import { katalog } from "@/content/katalog";
 import { SLOT_TEXT } from "@/lib/texte";
 import { Sheet, ToggleChip } from "./ui";
 
@@ -16,6 +16,7 @@ export function PlanDialog({ recipe, servings, open, onClose }: { recipe: Recipe
 }
 
 function Inhalt({ recipe, servings, onClose }: { recipe: Recipe; servings: number; onClose: () => void }) {
+  const katalog = useKatalog();
   const { data, commit, notify } = useApp();
   const [start] = useState(today);
   const [date, setDate] = useState(start);

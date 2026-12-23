@@ -3,7 +3,7 @@
 import { Pencil, Trash2 } from "lucide-react";
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
-import { katalog } from "@/content/katalog";
+import { useKatalog } from "@/data/katalog";
 import { newId, today } from "@/data/aktionen";
 import { useApp } from "@/data/provider";
 import { del, put } from "@/data/store";
@@ -120,9 +120,10 @@ export function parseAmount(text: string): number | null {
 }
 
 function VorratFormular({ item, onDone }: { item: PantryItem | null; onDone: () => void }) {
+  const katalog = useKatalog();
   const { commit } = useApp();
   const [name, setName] = useState(item?.name ?? "");
-  const [ingredientId, setIngredientId] = useState(item?.ingredientId ?? null);
+  const [ingredientId, setIngredientId] = useState(item?.ingredientId && katalog.hasIngredient(item.ingredientId) ? item.ingredientId : null);
   const [amount, setAmount] = useState(item?.amount?.toString().replace(".", ",") ?? "");
   const [unit, setUnit] = useState<Unit>(item?.unit ?? "Stück");
   const [bestBefore, setBestBefore] = useState(item?.bestBefore ?? "");

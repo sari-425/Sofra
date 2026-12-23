@@ -11,4 +11,3 @@ export const REZEPTE: Recipe[] = [
   ...SUPPEN, ...HAUPTGERICHTE, ...BEILAGEN, ...TEIGGERICHTE, ...VEGETARISCH, ...FRUEHSTUECK, ...DESSERTS,
 ];
 
-export const REZEPT_NACH_SLUG = new Map(REZEPTE.map((r) => [r.slug, r]));

@@ -69,3 +69,13 @@ export function Empty({ title, children }: { title: string; children?: ReactNode
 export function Loading() {
   return <div className="card h-64 animate-pulse" role="status"><span className="sr-only">Wird geladen …</span></div>;
 }
+
+/** Offene Seite kennt ein Gericht noch nicht, das gerade erst veröffentlicht wurde. */
+export function Veraltet() {
+  return (
+    <Empty title="Dieses Gericht ist neu">
+      <p>Lade die Seite einmal neu, dann ist es da.</p>
+      <button type="button" className="btn-primary mt-4" onClick={() => window.location.reload()}>Neu laden</button>
+    </Empty>
+  );
+}

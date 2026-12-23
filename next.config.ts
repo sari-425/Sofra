@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { zugang } from "./src/server/zugang";
 
 const dev = process.env.NODE_ENV !== "production";
 
@@ -22,9 +23,13 @@ const csp = [
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   // Je Veröffentlichung neu: Daran erkennt der Service Worker, dass er die Offline-Seiten erneuern muss.
-  env: { NEXT_PUBLIC_VERSION: process.env.VERCEL_GIT_COMMIT_SHA?.slice(0, 12) ?? "lokal" },
+  env: { NEXT_PUBLIC_VERSION: process.env.VERCEL_GIT_COMMIT_SHA?.slice(0, 12) ?? "lokal", SOFRA_BUILD: Date.now().toString(36) },
   poweredByHeader: false,
   images: { loader: "custom", loaderFile: "./src/lib/bild-loader.ts", deviceSizes: [1200], imageSizes: [480] },
+  // Fotos werden vor dem Hochladen verkleinert, siehe foto-feld.tsx.
+  experimental: { serverActions: { bodySizeLimit: "3.5mb" } },
+  // Hochgeladene Fotos laufen über die eigene Adresse: Besucher sprechen nie direkt mit Supabase, und sie funktionieren offline.
+  rewrites: async () => (zugang ? [{ source: "/fotos/:file([a-z0-9-]+\\.webp)", destination: `${zugang.url}/storage/v1/object/public/fotos/:file` }] : []),
   headers: async () => [
     {
       source: "/(.*)",
@@ -36,6 +41,7 @@ const nextConfig: NextConfig = {
         ...(oeffentlich ? [] : [{ key: "X-Robots-Tag", value: "noindex, nofollow" }]),
       ],
     },
+    { source: "/admin/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] },
     { source: "/sw.js", headers: [{ key: "Cache-Control", value: "no-cache" }] },
   ],
 };

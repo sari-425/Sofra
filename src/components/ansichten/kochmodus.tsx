@@ -4,7 +4,9 @@ import { ArrowLeft, ArrowRight, ListChecks, Timer, X } from "lucide-react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { katalog } from "@/content/katalog";
+import type { Recipe } from "@/domain/types";
+import { Veraltet } from "../ui";
+import { useKatalog } from "@/data/katalog";
 import { GekochtDialog } from "../gekocht-dialog";
 import { Sheet } from "../ui";
 import { ZutatenListe } from "./rezept";
@@ -16,7 +18,12 @@ interface KochTimer {
 }
 
 export function Kochmodus({ slug }: { slug: string }) {
-  const recipe = katalog.recipe(slug)!;
+  const recipe = useKatalog().recipe(slug);
+  return recipe ? <Ablauf recipe={recipe} /> : <div className="p-5"><Veraltet /></div>;
+}
+
+function Ablauf({ recipe }: { recipe: Recipe }) {
+  const slug = recipe.slug;
   const router = useRouter();
   const wanted = Number(useSearchParams().get("portionen"));
   const servings = Number.isInteger(wanted) && wanted >= 1 && wanted <= 50 ? wanted : recipe.servings;

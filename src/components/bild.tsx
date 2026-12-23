@@ -1,21 +1,13 @@
 import Image from "next/image";
-import bilder from "@/content/bilder.json";
+import { useKatalog } from "@/data/katalog";
 import type { Recipe } from "@/domain/types";
-
-export interface Bildnachweis {
-  artist: string;
-  license: string;
-  licenseUrl: string;
-  source: string;
-}
-
-export const BILDER: Record<string, Bildnachweis | undefined> = bilder;
 
 /** Foto des Gerichts oder, wenn keines vorliegt, ein Muster. */
 export function Bild({ recipe, sizes, alt = "", priority = false, className = "" }: { recipe: Recipe; sizes: string; /** Leer, wenn der Name direkt danebensteht. */ alt?: string; priority?: boolean; className?: string }) {
-  if (BILDER[recipe.slug]) {
+  const photo = useKatalog().photo(recipe.slug);
+  if (photo) {
     return (
-      <Image src={`/rezepte/${recipe.slug}`} alt={alt} fill sizes={sizes} {...(priority ? { loading: "eager" as const, fetchPriority: "high" as const } : {})} className={`object-cover ${className}`} />
+      <Image src={photo.src} alt={alt} fill sizes={sizes} {...(priority ? { loading: "eager" as const, fetchPriority: "high" as const } : {})} className={`object-cover ${className}`} />
     );
   }
   return <Muster seed={recipe.slug} className={className} />;

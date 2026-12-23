@@ -2,7 +2,7 @@
 
 import { X } from "lucide-react";
 import { useState, type ReactNode } from "react";
-import { katalog } from "@/content/katalog";
+import { useKatalog } from "@/data/katalog";
 import { ALLERGENS, APPLIANCES, DIETS, GOALS, LIKES, TASTES, type Profile } from "@/domain/types";
 import { ALLERGEN_TEXT, APPLIANCE_TEXT, DIET_TEXT, GOAL_TEXT, LIKE_TEXT, TASTE_TEXT } from "@/lib/texte";
 import { Stepper, ToggleChip } from "./ui";
@@ -59,6 +59,7 @@ export function ErnaehrungFelder({ profile, onChange }: FeldProps) {
 }
 
 export function AusschlussFelder({ profile, onChange }: FeldProps) {
+  const katalog = useKatalog();
   const [text, setText] = useState("");
   return (
     <div className="space-y-6">

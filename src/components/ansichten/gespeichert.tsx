@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { katalog } from "@/content/katalog";
+import { useKatalog } from "@/data/katalog";
 import { useApp } from "@/data/provider";
 import { formatDay } from "@/domain/datum";
 import type { RecipeState } from "@/domain/types";
@@ -17,6 +17,7 @@ const TABS = [
 ] as const;
 
 export function Gespeichert() {
+  const katalog = useKatalog();
   const { ready, data } = useApp();
   const [tab, setTab] = useState<(typeof TABS)[number]["id"]>("favoriten");
   const info = TABS.find((t) => t.id === tab)!;

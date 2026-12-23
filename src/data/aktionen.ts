@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo } from "react";
-import { katalog } from "@/content/katalog";
+import { useKatalog } from "./katalog";
 import { isoDay } from "@/domain/datum";
 import { resolveSources, type ShoppingLine } from "@/domain/einkauf";
 import type { Deduction } from "@/domain/kochen";
@@ -15,6 +15,7 @@ export const today = () => isoDay(new Date());
 
 /** Alle Nutzeraktionen, die mehr als einen Datensatz betreffen oder rückgängig gemacht werden können. */
 export function useActions() {
+  const katalog = useKatalog();
   const { data, profile, commit, notify } = useApp();
   return useMemo(() => {
     const stateOf = (slug: string) => data.recipeStates.find((s) => s.id === slug) ?? emptyRecipeState(slug);
@@ -83,5 +84,5 @@ export function useActions() {
         }
       },
     };
-  }, [data, profile, commit, notify]);
+  }, [data, profile, commit, notify, katalog]);
 }

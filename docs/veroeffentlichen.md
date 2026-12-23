@@ -1,6 +1,6 @@
 # Auf Vercel veröffentlichen
 
-SOFRA braucht keine Datenbank, keine Schlüssel und keine besonderen Einstellungen.
+SOFRA läuft ohne Datenbank, Schlüssel und besondere Einstellungen. Nur die Verwaltung unter `/admin` braucht Supabase, siehe [admin.md](admin.md).
 
 ## Testversion
 
@@ -16,6 +16,7 @@ Die Hauptadresse `….vercel.app` ist öffentlich: Wer sie kennt, kann SOFRA öf
 
 - [ ] Impressum und Datenschutzerklärung ergänzen und rechtlich prüfen lassen. Der Hoster verarbeitet IP-Adressen, auch wenn SOFRA selbst nichts speichert.
 - [ ] Vertrag zur Auftragsverarbeitung mit Vercel klären.
+- [ ] Bei Nutzung der Verwaltung auch den Vertrag zur Auftragsverarbeitung mit Supabase klären.
 - [ ] Rezepte nachkochen und prüfen.
 - [ ] Auf echten iPhones und Android-Geräten testen.
 - [ ] Bei kommerzieller Nutzung: Tarif wechseln. Der kostenlose Hobby-Tarif ist nur für private, nicht kommerzielle Nutzung.

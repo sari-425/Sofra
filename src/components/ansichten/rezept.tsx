@@ -3,7 +3,7 @@
 import { Bookmark, Check, ChefHat, Clock, Heart, Info, MapPin, ShoppingBasket, Star, TriangleAlert, Users } from "lucide-react";
 import Link from "next/link";
 import { Fragment, useMemo, useState } from "react";
-import { katalog } from "@/content/katalog";
+import { useKatalog } from "@/data/katalog";
 import { today, useActions } from "@/data/aktionen";
 import { useApp } from "@/data/provider";
 import { halalNote, obstacles, recipeAllergens, suitableDiets, totalMinutes, type Obstacle } from "@/domain/eignung";
@@ -12,13 +12,19 @@ import { meetsGoal, nutritionPerServing } from "@/domain/naehrwerte";
 import { GOALS, type Recipe, type RecipeIngredient } from "@/domain/types";
 import { coverage, stock } from "@/domain/vorrat";
 import { ALLERGEN_TEXT, APPLIANCE_TEXT, DIET_TEXT, DIFFICULTY_TEXT, GOAL_TEXT, minutesText } from "@/lib/texte";
-import { Bild, BILDER } from "../bild";
+import { Bild } from "../bild";
 import { GekochtDialog } from "../gekocht-dialog";
 import { PlanDialog } from "../plan-dialog";
-import { Stepper } from "../ui";
+import { Stepper, Veraltet } from "../ui";
 
 export function RezeptAnsicht({ slug }: { slug: string }) {
-  const recipe = katalog.recipe(slug)!;
+  const recipe = useKatalog().recipe(slug);
+  return recipe ? <Ansicht recipe={recipe} /> : <Veraltet />;
+}
+
+function Ansicht({ recipe }: { recipe: Recipe }) {
+  const katalog = useKatalog();
+  const slug = recipe.slug;
   const { ready, data, profile } = useApp();
   const { stateOf, updateState, addToShopping } = useActions();
   // Erst die Nutzerwahl, sonst der gespeicherte Haushalt, sonst das Rezept.
@@ -26,9 +32,9 @@ export function RezeptAnsicht({ slug }: { slug: string }) {
   const servings = chosen ?? (ready && data.profile ? profile.cookFor : recipe.servings);
   const [dialog, setDialog] = useState<"gekocht" | "plan" | null>(null);
   const state = stateOf(slug);
-  const photo = BILDER[slug];
+  const photo = katalog.photo(slug);
 
-  const cover = useMemo(() => (ready ? coverage(recipe, servings, stock(data.pantry, katalog, today()), katalog) : null), [ready, recipe, servings, data.pantry]);
+  const cover = useMemo(() => (ready ? coverage(recipe, servings, stock(data.pantry, katalog, today()), katalog) : null), [ready, recipe, servings, data.pantry, katalog]);
   const problems = ready ? obstacles(recipe, profile, katalog) : [];
 
   return (
@@ -38,7 +44,7 @@ export function RezeptAnsicht({ slug }: { slug: string }) {
           <div className="relative -mx-5 aspect-4/3 overflow-hidden bg-linie sm:mx-0 sm:rounded-3xl">
             <Bild recipe={recipe} alt={recipe.originalName} sizes="(max-width: 1024px) 100vw, 600px" priority />
           </div>
-          <p className="mt-2 text-xs text-schiefer">{photo ? <>Foto: {photo.artist}, {photo.license}. <Link href="/quellen" className="underline">Bildnachweise</Link></> : "Für dieses Gericht gibt es noch kein Foto."}</p>
+          <p className="mt-2 text-xs text-schiefer">{photo ? !photo.own && <>Foto: {photo.artist}, {photo.license}. <Link href="/quellen" className="underline">Bildnachweise</Link></> : "Für dieses Gericht gibt es noch kein Foto."}</p>
         </div>
         <div>
           <h1 lang="tr" className="text-5xl leading-none font-extrabold tracking-tight">{recipe.originalName}</h1>
@@ -106,6 +112,7 @@ export function RezeptAnsicht({ slug }: { slug: string }) {
 }
 
 function Warnung({ problems }: { problems: Obstacle[] }) {
+  const katalog = useKatalog();
   const certain = problems.flatMap((p) => (p.type === "allergen" && p.certain ? [ALLERGEN_TEXT[p.allergen]] : []));
   const possible = problems.flatMap((p) => (p.type === "allergen" && !p.certain ? [ALLERGEN_TEXT[p.allergen]] : []));
   const excluded = problems.flatMap((p) => (p.type === "zutat" ? [katalog.ingredient(p.ingredientId).plural] : []));
@@ -128,6 +135,7 @@ function Warnung({ problems }: { problems: Obstacle[] }) {
 }
 
 export function ZutatenListe({ recipe, servings, available }: { recipe: Recipe; servings: number; available?: string[] }) {
+  const katalog = useKatalog();
   const text = (l: RecipeIngredient) => {
     const amount = l.amount === null ? null : scale(l.amount, recipe.servings, servings);
     return { amount: amount === null ? "nach Bedarf" : l.unit === "Stück" ? formatAmount(amount, l.unit).replace(" Stück", "") : formatAmount(amount, l.unit), name: nameFor(katalog.ingredient(l.ingredientId), amount, l.unit) };
@@ -184,6 +192,7 @@ function Eigenes({ recipe, onCooked }: { recipe: Recipe; onCooked: () => void })
 }
 
 function Fakten({ recipe }: { recipe: Recipe }) {
+  const katalog = useKatalog();
   const { profile } = useApp();
   const allergens = recipeAllergens(recipe, katalog);
   const nutrition = nutritionPerServing(recipe, katalog);

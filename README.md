@@ -7,7 +7,7 @@
 - Wochenplan und eine Einkaufsliste, die Mengen zusammenfasst und den Vorrat abzieht
 - Läuft als App auf dem Startbildschirm und ohne Internet
 
-Alle Eingaben bleiben im Browser. Es gibt kein Konto, kein Tracking, keine KI-Anbindung und keine Bezahlfunktion.
+Alle Eingaben bleiben im Browser. Es gibt für Nutzer kein Konto, kein Tracking, keine KI-Anbindung und keine Bezahlfunktion.
 
 > Die Rezepte sind noch nicht nachgekocht oder redaktionell geprüft.
 
@@ -31,7 +31,7 @@ npm run dev
 | `npm run typecheck` | TypeScript |
 | `npm test` | Fachlogik, Inhalte, Datenbankschema |
 | `npm run build` | Produktionsbuild |
-| `npm run test:e2e` | Browser-Tests, vorher bauen |
+| `npm run test:e2e` | Browser-Tests, baut vorher selbst mit einem Nachbau von Supabase |
 
 ## Aufbau
 
@@ -41,10 +41,13 @@ npm run dev
 | `src/content` | Rezepte, Zutaten, Nährwerte, Bildnachweise |
 | `src/data` | Speicherung hinter einer austauschbaren Schnittstelle |
 | `src/components`, `src/app` | Oberfläche und Routen |
+| `src/server` | Verwaltung unter `/admin`: Anmeldung, Speichern, Katalog aus Supabase |
 | `src/ai` | Schnittstellen für spätere KI-Dienste, ohne Anbieter |
-| `supabase` | Vorbereitetes Datenbankschema, noch nicht angebunden |
+| `supabase` | `…_admin.sql` für die Verwaltung; das Grundschema für Konten ist vorbereitet, aber noch nicht angebunden |
 
-Ein neues Rezept kommt in eine Datei unter `src/content/rezepte`. Danach `npm run seed` ausführen, damit der Datenbankstand folgt.
+Gerichte, Fotos und Zutaten pflegt man unter `/admin`. Die Einrichtung steht in [docs/admin.md](docs/admin.md).
+
+Mitgelieferte Rezepte stehen im Code unter `src/content/rezepte`. Nach Änderungen dort `npm run seed` ausführen, damit der Datenbankstand folgt.
 
 Die Gründe für den Aufbau stehen in [docs/entscheidungen.md](docs/entscheidungen.md).
 

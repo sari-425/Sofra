@@ -26,3 +26,12 @@ Gespeichert werden nur Gerichte und eigene Änderungen. Bedarf minus Vorrat ergi
 
 ## 8. Allergien und Halal im Datenbankschema
 Beides kann Gesundheit oder Religion offenlegen (Art. 9 DSGVO). Das Schema speichert es nur mit Einwilligung, zeigt es nie dem Haushalt und löscht es beim Widerruf.
+
+## 9. Verwaltung mit Supabase, App bleibt statisch
+
+Mitgelieferte Gerichte bleiben im Code. Supabase speichert nur, was neu ist oder abweicht, und der Server mischt beides in die fertigen Seiten. Beim Veröffentlichen werden die Seiten erneuert, Besucher lösen keine Datenbankabfragen aus.
+
+- Ist Supabase nicht erreichbar, behält Next.js die letzten guten Seiten. Ein Build bricht dann ab, statt still alte Rezepte zu zeigen: Eine Korrektur könnte ein Allergen betreffen.
+- Rechte prüfen Seite, Aktion und Datenbank (Row Level Security) unabhängig voneinander. Der Schlüssel mit vollen Rechten wird nicht verwendet.
+- Browser sprechen nie direkt mit Supabase, auch Fotos laufen über die eigene Adresse.
+- Grenze: Eigene Inhalte stecken in jeder Seite. Ab einigen hundert eigenen Gerichten sollte der Katalog einmal zentral geladen werden.

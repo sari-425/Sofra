@@ -154,4 +154,3 @@ export const ZUTATEN: Ingredient[] = [
   zutat("granatapfelsirup", "Granatapfelsirup", S, { aka: ["Nar Ekşisi"], check: ["sulfite"], el: 20, shop: "ml" }),
 ];
 
-export const ZUTAT_NACH_ID = new Map(ZUTATEN.map((z) => [z.id, z]));

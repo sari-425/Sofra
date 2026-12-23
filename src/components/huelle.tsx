@@ -22,6 +22,7 @@ export function Huelle({ children }: { children: ReactNode }) {
   const path = usePathname();
   const { storageError } = useApp();
   const active = (href: string) => (href === "/" ? path === "/" : path.startsWith(href));
+  if (path.startsWith("/admin")) return <>{children}<Hinweis /></>;
   // Kochmodus und Onboarding brauchen den ganzen Bildschirm.
   if (path.endsWith("/kochen") || path === "/willkommen") return <><main id="inhalt">{children}</main><Hinweis /></>;
   return (

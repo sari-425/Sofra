@@ -4,7 +4,7 @@ import { DndContext, DragOverlay, KeyboardSensor, PointerSensor, useDraggable, u
 import { ChevronLeft, ChevronRight, GripVertical, Plus, Shuffle, ShoppingBasket } from "lucide-react";
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { katalog } from "@/content/katalog";
+import { useKatalog } from "@/data/katalog";
 import { newId, today, useActions } from "@/data/aktionen";
 import { useApp } from "@/data/provider";
 import { del, put, type Change } from "@/data/store";
@@ -21,6 +21,7 @@ import { Loading, PageTitle, Sheet, Stepper, ToggleChip } from "../ui";
 type Target = { date: string; slot: MealSlot };
 
 export function Woche() {
+  const katalog = useKatalog();
   const { ready, data, profile, commit, notify } = useApp();
   const { saveProfile } = useActions();
   const [offset, setOffset] = useState(0);
@@ -163,6 +164,7 @@ function Platz({ target, entry, onAdd, onOpen }: { target: Target; entry: PlanEn
 }
 
 function Eintrag({ entry, onOpen }: { entry: PlanEntry; onOpen: (id: string) => void }) {
+  const katalog = useKatalog();
   const { attributes, listeners, setNodeRef, isDragging } = useDraggable({ id: entry.id });
   const recipe = katalog.recipe(entry.recipeSlug);
   if (!recipe) return null;
@@ -182,10 +184,11 @@ function Eintrag({ entry, onOpen }: { entry: PlanEntry; onOpen: (id: string) => 
 }
 
 function Auswahl({ slot, onPick }: { slot: MealSlot; onPick: (slug: string) => void }) {
+  const katalog = useKatalog();
   const { data, profile } = useApp();
   const [query, setQuery] = useState("");
   const [day] = useState(today);
-  const ranked = useMemo(() => scoreRecipes({ data, profile, katalog, today: day }).filter((s) => s.recipe.category !== "desserts" && s.recipe.category !== "reis-beilagen"), [data, profile, day]);
+  const ranked = useMemo(() => scoreRecipes({ data, profile, katalog, today: day }).filter((s) => s.recipe.category !== "desserts" && s.recipe.category !== "reis-beilagen"), [data, profile, day, katalog]);
   const q = normalize(query);
   const list = ranked
     .filter((s) => normalize(`${s.recipe.originalName} ${s.recipe.name}`).includes(q))

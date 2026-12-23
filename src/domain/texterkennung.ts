@@ -21,11 +21,11 @@ export interface ParsedItem {
 }
 
 /** Sucht Zutaten nach Name, Mehrzahl oder Zweitnamen; genaue Treffer zuerst. */
-export function findIngredients(query: string, katalog: Katalog, limit = 8): Ingredient[] {
+export function findIngredients(query: string, katalog: Katalog, limit = 8, withFree = false): Ingredient[] {
   const q = normalize(query);
   if (!q) return [];
   return katalog.ingredients
-    .filter((i) => !i.free)
+    .filter((i) => withFree || !i.free)
     .map((ingredient) => ({ ingredient, rank: rank(ingredient, q) }))
     .filter((x) => x.rank < 9)
     .sort((a, b) => a.rank - b.rank || a.ingredient.name.localeCompare(b.ingredient.name, "de"))

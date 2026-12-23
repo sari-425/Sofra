@@ -3,9 +3,10 @@
 import { SlidersHorizontal } from "lucide-react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
-import { katalog } from "@/content/katalog";
+import { useKatalog } from "@/data/katalog";
 import { useApp } from "@/data/provider";
 import { activeMinutes, canCookWith, isHaram, isSuitable, suitableDiets } from "@/domain/eignung";
+import type { Katalog } from "@/domain/katalog";
 import { meetsGoal } from "@/domain/naehrwerte";
 import { normalize } from "@/domain/texterkennung";
 import { DIETS, GOALS, RECIPE_CATEGORIES, type Diet, type Goal, type Recipe, type RecipeCategory } from "@/domain/types";
@@ -13,7 +14,7 @@ import { CATEGORY_TEXT, DIET_TEXT, DIFFICULTY_TEXT, GOAL_TEXT } from "@/lib/text
 import { RezeptKarte } from "../rezeptkarte";
 import { Empty, PageTitle, Sheet, ToggleChip } from "../ui";
 
-const SEARCH_TEXT = new Map(
+const searchTexts = (katalog: Katalog) => new Map(
   katalog.recipes.map((r) => [
     r.slug,
     normalize([r.name, r.originalName, r.description, r.region?.name ?? "", ...r.ingredients.flatMap((l) => { const i = katalog.ingredient(l.ingredientId); return [i.name, i.plural, ...i.aliases]; })].join(" ")),
@@ -23,6 +24,8 @@ const SEARCH_TEXT = new Map(
 const one = <T extends string>(value: string | null, allowed: readonly T[]): T | null => allowed.find((a) => a === value) ?? null;
 
 export function Entdecken() {
+  const katalog = useKatalog();
+  const texts = useMemo(() => searchTexts(katalog), [katalog]);
   const { profile, ready } = useApp();
   const router = useRouter();
   const params = useSearchParams();
@@ -48,7 +51,7 @@ export function Entdecken() {
   const { shown, hidden } = useMemo(() => {
     const words = normalize(text).split(" ").filter(Boolean);
     const matches = katalog.recipes.filter((r: Recipe) =>
-      words.every((w) => SEARCH_TEXT.get(r.slug)!.includes(w)) &&
+      words.every((w) => texts.get(r.slug)!.includes(w)) &&
       (!category || r.category === category) &&
       (!diet || suitableDiets(r, katalog).includes(diet)) &&
       (!goal || meetsGoal(r, goal, katalog)) &&
@@ -58,7 +61,7 @@ export function Entdecken() {
     );
     const suitable = matches.filter((r) => isSuitable(r, profile, katalog));
     return { shown: showAll ? matches : suitable, hidden: matches.length - suitable.length };
-  }, [text, category, diet, goal, time, difficulty, halal, profile, showAll]);
+  }, [text, category, diet, goal, time, difficulty, halal, profile, showAll, katalog, texts]);
 
   const filterCount = [diet, goal, time, difficulty, halal].filter(Boolean).length;
   const reset = () => { setText(""); router.replace("/entdecken", { scroll: false }); };

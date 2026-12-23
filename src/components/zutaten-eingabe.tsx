@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { katalog } from "@/content/katalog";
+import { useKatalog } from "@/data/katalog";
 import { newId, today } from "@/data/aktionen";
 import { useApp } from "@/data/provider";
 import { del, put } from "@/data/store";
@@ -11,6 +11,7 @@ import type { PantryItem } from "@/domain/types";
 
 /** Schnelleingabe: mehrere Lebensmittel in einem Satz. */
 export function ZutatenEingabe({ label = "Was hast du da?", className = "" }: { label?: string; className?: string }) {
+  const katalog = useKatalog();
   const { commit, notify } = useApp();
   const [text, setText] = useState("");
   const [error, setError] = useState<string | null>(null);

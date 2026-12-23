@@ -333,7 +333,15 @@ grant execute on function private.my_household_ids(), private.my_owned_household
 
 -- ───────────── Zugriff ─────────────
 
-revoke all on all tables in schema public from anon, authenticated;
+-- Nur die eigenen Tabellen: Die der Admin-Seite haben eigene Rechte.
+revoke all on
+  public.cuisines, public.recipe_categories, public.allergens, public.kitchen_appliances, public.ingredients,
+  public.ingredient_allergens, public.recipes, public.recipe_ingredients, public.recipe_steps, public.recipe_appliances,
+  public.user_profiles, public.households, public.household_members, public.household_appliances, public.preferences,
+  public.user_allergens, public.user_excluded_ingredients, public.favorites, public.recipe_ratings, public.cooking_history,
+  public.pantry_items, public.meal_plans, public.meal_plan_entries, public.shopping_lists, public.shopping_list_recipes,
+  public.shopping_list_items
+from anon, authenticated;
 
 do $$
 declare t text;

@@ -3,7 +3,7 @@
 import { Pencil, RotateCcw, Share2, Trash2 } from "lucide-react";
 import Link from "next/link";
 import { useMemo, useState, type FormEvent } from "react";
-import { katalog } from "@/content/katalog";
+import { useKatalog } from "@/data/katalog";
 import { newId, today, useActions } from "@/data/aktionen";
 import { useApp } from "@/data/provider";
 import { del, put, type Change } from "@/data/store";
@@ -18,12 +18,13 @@ import { parseAmount } from "./vorrat";
 const amountText = (l: Pick<ShoppingLine, "amount" | "unit">) => (l.amount === null ? "" : formatAmount(l.amount, l.unit));
 
 export function Einkauf() {
+  const katalog = useKatalog();
   const { ready, data, commit, notify } = useApp();
   const { storePurchases } = useActions();
   const [text, setText] = useState("");
   const [editing, setEditing] = useState<ShoppingLine | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const lines = useMemo(() => (ready ? shoppingLines(data, katalog, today()) : []), [ready, data]);
+  const lines = useMemo(() => (ready ? shoppingLines(data, katalog, today()) : []), [ready, data, katalog]);
   const sources = resolveSources(data);
   const checked = lines.filter((l) => l.checked);
 
@@ -157,6 +158,7 @@ export function Einkauf() {
 }
 
 function MengeFormular({ line, onSave }: { line: ShoppingLine; onSave: (amount: number | null) => Promise<void> }) {
+  const katalog = useKatalog();
   const [value, setValue] = useState(line.amount?.toString().replace(".", ",") ?? "");
   const [error, setError] = useState(false);
   return (

@@ -4,7 +4,7 @@ import { Clock, Dices } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
-import { katalog } from "@/content/katalog";
+import { useKatalog } from "@/data/katalog";
 import { today } from "@/data/aktionen";
 import { useApp } from "@/data/provider";
 import { explain } from "@/domain/begruendung";
@@ -27,6 +27,7 @@ const KIND_TEXT: Record<SuggestionKind, string> = {
 const TIMES = [{ label: "Egal", value: null }, { label: "Bis 30 Min.", value: 30 }, { label: "Bis 60 Min.", value: 60 }];
 
 export function Startseite() {
+  const katalog = useKatalog();
   const { ready, data, profile } = useApp();
   const router = useRouter();
   const [round, setRound] = useState(0);
@@ -40,7 +41,7 @@ export function Startseite() {
 
   const suggestions = useMemo(
     () => (ready ? suggest({ data, profile, katalog, today: today(), maxMinutes: limit }, round) : []),
-    [ready, data, profile, limit, round],
+    [ready, data, profile, limit, round, katalog],
   );
 
   return (
@@ -97,6 +98,7 @@ function Teller({ suggestion: { recipe, kind }, reason }: { suggestion: Suggesti
 }
 
 function Regale() {
+  const katalog = useKatalog();
   const { data, profile } = useApp();
   const shelves = useMemo(() => {
     const suitable = katalog.recipes.filter((r) => isSuitable(r, profile, katalog));
@@ -116,7 +118,7 @@ function Regale() {
       // Erst sinnvoll, wenn schon etwas gekocht wurde.
       untried: known.size === 0 ? [] : sorted(suitable.filter((r) => !known.has(r.slug))),
     };
-  }, [data, profile]);
+  }, [data, profile, katalog]);
   return (
     <>
       <Regal title="Passend zu deinen Zutaten" recipes={shelves.pantry} />
